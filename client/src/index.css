@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* MediFinder design tokens, from the Figma "MediFinder UI Designs" variables */
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* text/* */
+  --color-ink: #0f1115;
+  --color-ink-secondary: #4b525c;
+  --color-muted: #5f6670;
+  --color-subtle: #8b919a;
+  --color-on-brand: #ffffff;
+
+  /* brand/* */
+  --color-brand: #1e5eff;
+  --color-brand-hover: #1a50db;
+  --color-brand-ring: #d6e2ff;
+
+  /* bg/* */
+  --color-canvas: #f7f8fa;
+  --color-surface: #ffffff;
+
+  /* border/* */
+  --color-line: #e6e8eb;
+  --color-line-strong: #d5d9de;
+
+  /* Validation (not in the Figma file yet) */
+  --color-danger: #c4321f;
+  --color-danger-ring: #f6d5d0;
+
+  /* Text styles: text-h1, text-body, text-label, text-small, text-mono, text-mono-sm */
+  --text-h1: 28px;
+  --text-h1--line-height: 36px;
+  --text-h1--letter-spacing: -0.42px;
+  --text-h1--font-weight: 600;
+  --text-h3: 16px;
+  --text-h3--line-height: 24px;
+  --text-h3--font-weight: 600;
+  --text-body: 15px;
+  --text-body--line-height: 24px;
+  --text-label: 14px;
+  --text-label--line-height: 20px;
+  --text-label--font-weight: 500;
+  --text-small: 13px;
+  --text-small--line-height: 20px;
+  --text-mono: 14px;
+  --text-mono--line-height: 20px;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-body text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
