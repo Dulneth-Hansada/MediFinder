@@ -1,0 +1,19 @@
+IMAGE: prescription_001.jpg
+RESULT: 0 1
+--------------------------------------------------
+
+IMAGE: prescription_002.jpg
+RESULT: spoken by
+--------------------------------------------------
+
+IMAGE: prescription_003.jpg
+RESULT: Mr. Young career
+--------------------------------------------------
+
+IMAGE: prescription_004.jpg
+RESULT: 2 References
+--------------------------------------------------
+
+IMAGE: prescription_005.jpg
+RESULT: Will Beeson
+--------------------------------------------------
