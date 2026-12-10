@@ -1,11 +1,29 @@
-function App() {
-  return (
-    <div className="min-h-screen bg-blue-50 flex items-center justify-center">
-      <h1 className="text-4xl font-bold text-blue-600">
-        Tailwind CSS Working!
-      </h1>
-    </div>
-  )
+import { useEffect, useState } from "react";
+
+import Login from "./pages/Login.jsx";
+import Register from "./pages/Register.jsx";
+
+function getCurrentAuthView() {
+  const hash = window.location.hash.toLowerCase();
+  const path = window.location.pathname.toLowerCase();
+  if (hash === "#register" || path === "/register") {
+    return "register";
+  }
+  return "login";
 }
 
-export default App
+export default function App() {
+  const [view, setView] = useState(getCurrentAuthView);
+
+  useEffect(() => {
+    const syncView = () => setView(getCurrentAuthView());
+    window.addEventListener("hashchange", syncView);
+    window.addEventListener("popstate", syncView);
+    return () => {
+      window.removeEventListener("hashchange", syncView);
+      window.removeEventListener("popstate", syncView);
+    };
+  }, []);
+
+  return view === "register" ? <Register /> : <Login />;
+}

@@ -1,1 +1,44 @@
 @import "tailwindcss";
+
+/* MediFinder Login UI design tokens matching finalized reference */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* brand & surfaces */
+  --color-page-bg: #f3f6fb;
+  --color-surface: #ffffff;
+  --color-input-bg: #f8fafc;
+  --color-brand: #2253de;
+  --color-brand-hover: #1b46c4;
+  --color-brand-navy: #1e3a8a;
+  --color-brand-deep: #183c99;
+  --color-brand-ring: rgba(34, 83, 222, 0.16);
+
+  /* text */
+  --color-ink: #111827;
+  --color-ink-secondary: #374151;
+  --color-muted: #6b7280;
+  --color-placeholder: #6b7280;
+
+  /* borders */
+  --color-line: #e5e7eb;
+  --color-line-input: #d1d5db;
+
+  /* validation */
+  --color-danger: #dc2626;
+  --color-danger-ring: rgba(220, 38, 38, 0.15);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-page-bg font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
