@@ -1,11 +1,16 @@
-function App() {
-  return (
-    <div className="min-h-screen bg-blue-50 flex items-center justify-center">
-      <h1 className="text-4xl font-bold text-blue-600">
-        Tailwind CSS Working!
-      </h1>
-    </div>
-  )
-}
+import HomePage from './pages/Home/HomePage.jsx';
+import SiteHeader from './components/mf/SiteHeader.jsx';
+import SiteFooter from './components/mf/SiteFooter.jsx';
+import './styles/medifinder.css';
 
-export default App
+export default function App() {
+  return (
+    <div className="mf">
+      <SiteHeader active="#home" />
+      <main>
+        <HomePage />
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}

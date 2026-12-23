@@ -1,1 +1,16 @@
 @import "tailwindcss";
+@theme {
+    --color-brand: #1746d5;
+    --color-brand-dark: #123bb0;
+    --color-brand-soft: #e8eeff;
+    --color-ink: #0a1a44;
+    --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+body {
+    @apply bg-gradient-to-b from-white to-[#f3f6ff] bg-fixed font-sans text-ink antialiased;
+}
+
+:focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+}
