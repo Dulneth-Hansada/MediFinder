@@ -1,0 +1,12 @@
+image_path,text,split
+data/manual_crops/p1-01.png,Chlorpheniramine,train
+data/manual_crops/p2-01.png,Piriton,train
+data/manual_crops/p2-02.png,ARV,test
+data/manual_crops/p3-01.png,Clopidogrel,train
+data/manual_crops/p3-02.png,Domperidone,train
+data/manual_crops/p4-01.png,Fexofenadine,test
+data/manual_crops/p4-02.png,Bicoside,train
+data/manual_crops/p5-01.png,Ondansetron,train
+data/manual_crops/p5-02.png,Domperidone,train
+data/manual_crops/p5-03.png,Omeprazole,test
+data/manual_crops/p5-04.png,Famotidine,train
