@@ -1,23 +1,17 @@
-const express = require("express");
-const cors = require("cors");
-require("dotenv").config();
+const connectDB = require("./config/db");
 
+const PORT = process.env.PORT || 5000;
 
-const app = express();
+const startServer = async () => {
+    try {
+        await connectDB();
 
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+    } catch (error) {
+        console.error("Failed to start server:", error.message);
+    }
+};
 
-app.use(cors());
-app.use(express.json());
-
-
-app.get("/", (req, res) => {
-    res.send("MediFind Backend is Running!");
-});
-
-
-const PORT = process.env.PORT || 5001;
-
-
-app.listen(PORT, () => {
-    console.log(`MediFind server running on port ${PORT}`);
-});
+startServer();
