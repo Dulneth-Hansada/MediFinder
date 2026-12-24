@@ -1,35 +1,17 @@
 import { useEffect, useState } from "react";
 
-import LoginVisualPanel from "../components/auth/LoginVisualPanel.jsx";
+import AuthNavbar from "../components/auth/AuthNavbar.jsx";
+import AuthPhotoPanel from "../components/auth/AuthPhotoPanel.jsx";
 import Button from "../components/Button.jsx";
 import Checkbox from "../components/Checkbox.jsx";
-import Logo from "../components/Logo.jsx";
+import { LogoMark } from "../components/Logo.jsx";
 import TextField from "../components/TextField.jsx";
 import useForm from "../utils/useForm.js";
 import { validators } from "../utils/validation.js";
 
-function ArrowRightIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M4.5 10h11" />
-      <path d="m11 5.5 4.5 4.5-4.5 4.5" />
-    </svg>
-  );
-}
-
 function GoogleIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
       <path
         d="M17.64 9.205c0-.639-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615Z"
         fill="#4285F4"
@@ -54,7 +36,7 @@ export default function Login() {
   const [statusMessage, setStatusMessage] = useState("");
 
   const { values, setValues, field, handleSubmit, formError, submitting } = useForm({
-    initialValues: { email: "", password: "", remember: false },
+    initialValues: { email: "", password: "", remember: true },
     rules: {
       email: validators.email,
       password: validators.loginPassword,
@@ -83,116 +65,122 @@ export default function Login() {
   };
 
   return (
-    <main className="flex min-h-screen w-full items-center justify-center bg-page-bg px-4 py-8 sm:px-6 lg:px-8">
-      <div className="relative flex w-full max-w-[820px] flex-col overflow-hidden rounded-[20px] bg-[#173c99] shadow-[0_24px_60px_-15px_rgba(30,58,138,0.16)] md:flex-row">
-        {/* Left White Authentication Panel */}
-        <section
-          aria-label="Login"
-          className="relative z-10 flex w-full flex-col justify-center rounded-[20px] bg-surface px-7 py-9 sm:px-11 sm:py-11 md:w-[56%] md:shrink-0"
-        >
-          <Logo />
+    <div className="flex min-h-screen flex-col bg-page-bg">
+      <AuthNavbar activePage="login" />
 
-          <div className="mt-7">
-            <h1 className="text-[28px] leading-[1.2] font-bold tracking-[-0.02em] text-ink">
-              Welcome Back
-            </h1>
-            <p className="mt-1.5 text-[13.5px] text-muted">
-              Log in to your MediFinder account
-            </p>
-          </div>
+      <main className="flex flex-1 items-center justify-center px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+        <div className="grid w-full max-w-[880px] grid-cols-1 overflow-hidden rounded-[20px] bg-surface shadow-[0_20px_55px_-18px_rgba(15,23,42,0.12)] md:grid-cols-2">
+          {/* Left Photo & Brand Panel */}
+          <AuthPhotoPanel
+            className="order-2 md:order-1"
+            taglineLines={[
+              "Empowering Healthcare, One Click at a Time.",
+              "Your Medicines, Your Prices, Your Control.",
+            ]}
+          />
 
-          <form onSubmit={handleSubmit} noValidate className="mt-6 flex flex-col gap-3.5">
-            <TextField
-              label="Email Address"
-              type="email"
-              autoComplete="email"
-              inputMode="email"
-              placeholder="Email Address"
-              {...emailField}
-              onChange={handleFieldChange(emailField.onChange)}
-            />
+          {/* Right White Login Form Panel */}
+          <section
+            aria-label="Login"
+            className="order-1 flex flex-col justify-center bg-surface px-7 py-8 sm:px-10 sm:py-10 md:order-2"
+          >
+            <LogoMark size={24} />
 
-            <TextField
-              label="Password"
-              type="password"
-              autoComplete="current-password"
-              placeholder="Password"
-              {...passwordField}
-              onChange={handleFieldChange(passwordField.onChange)}
-            />
+            <div className="mt-3.5">
+              <h1 className="text-[24px] leading-[1.2] font-bold tracking-[-0.02em] text-ink">
+                Login
+              </h1>
+              <p className="mt-1 text-[13px] text-muted">
+                Login to your MediFinder account.
+              </p>
+            </div>
 
-            <div className="flex items-center justify-between pt-0.5">
-              <Checkbox
-                label="Remember me"
-                name="remember"
-                checked={values.remember}
-                onChange={(event) => {
-                  if (statusMessage) setStatusMessage("");
-                  setValues((prev) => ({ ...prev, remember: event.target.checked }));
-                }}
+            <form onSubmit={handleSubmit} noValidate className="mt-5 flex flex-col gap-3.5">
+              <TextField
+                label="Email"
+                type="email"
+                autoComplete="email"
+                inputMode="email"
+                placeholder="Enter your email"
+                {...emailField}
+                onChange={handleFieldChange(emailField.onChange)}
               />
-              <a
-                href="#forgot-password"
-                onClick={handlePlaceholderLink}
-                className="text-[13px] text-brand underline underline-offset-2 transition-colors hover:text-brand-hover"
-              >
-                Forgot password?
-              </a>
-            </div>
 
-            {formError && (
-              <p role="alert" className="text-[12.5px] text-danger">
-                {formError}
+              <TextField
+                label="Password"
+                type="password"
+                autoComplete="current-password"
+                placeholder="Enter your password"
+                {...passwordField}
+                onChange={handleFieldChange(passwordField.onChange)}
+              />
+
+              <div className="flex items-center justify-between pt-0.5">
+                <Checkbox
+                  label="Remember me"
+                  name="remember"
+                  checked={values.remember}
+                  onChange={(event) => {
+                    if (statusMessage) setStatusMessage("");
+                    setValues((prev) => ({ ...prev, remember: event.target.checked }));
+                  }}
+                />
+                <a
+                  href="#forgot-password"
+                  onClick={handlePlaceholderLink}
+                  className="text-[12.5px] font-medium text-brand transition-colors hover:text-brand-hover hover:underline"
+                >
+                  Forgot Password?
+                </a>
+              </div>
+
+              {formError && (
+                <p role="alert" className="text-[12.5px] text-danger">
+                  {formError}
+                </p>
+              )}
+
+              {statusMessage && (
+                <p
+                  role="status"
+                  className="rounded-lg border border-brand/20 bg-brand-soft px-3 py-2 text-[12.5px] text-brand-navy"
+                >
+                  {statusMessage}
+                </p>
+              )}
+
+              <div className="mt-1 flex flex-col gap-2.5">
+                <Button type="submit" variant="primary" shape="pill" disabled={submitting}>
+                  <span>{submitting ? "Logging in..." : "Login"}</span>
+                </Button>
+
+                <Button
+                  variant="secondary"
+                  shape="pill"
+                  onClick={() =>
+                    setStatusMessage(
+                      "Google login will be connected once backend OAuth is ready."
+                    )
+                  }
+                >
+                  <GoogleIcon />
+                  <span>Continue with Google</span>
+                </Button>
+              </div>
+
+              <p className="mt-2 text-center text-[12.5px] text-muted">
+                Don&apos;t have an account?{" "}
+                <a
+                  href="#register"
+                  className="font-semibold text-brand transition-colors hover:text-brand-hover hover:underline"
+                >
+                  Sign Up
+                </a>
               </p>
-            )}
-
-            {statusMessage && (
-              <p
-                role="status"
-                className="rounded-lg border border-brand/20 bg-brand/5 px-3 py-2 text-[12.5px] text-brand-navy"
-              >
-                {statusMessage}
-              </p>
-            )}
-
-            <div className="mt-1.5">
-              <Button type="submit" variant="primary" disabled={submitting}>
-                <span>{submitting ? "Logging in..." : "Login"}</span>
-                {!submitting && <ArrowRightIcon />}
-              </Button>
-            </div>
-
-            <div className="my-1 flex items-center gap-3">
-              <span className="h-px flex-1 bg-line" aria-hidden="true" />
-              <span className="text-[12.5px] italic text-muted">or</span>
-              <span className="h-px flex-1 bg-line" aria-hidden="true" />
-            </div>
-
-            <Button
-              variant="secondary"
-              onClick={() =>
-                setStatusMessage("Google login will be connected once backend OAuth is ready.")
-              }
-            >
-              <GoogleIcon />
-              <span>Continue with Google</span>
-            </Button>
-
-            <p className="mt-2.5 text-center text-[13px] text-ink-secondary">
-              Don&apos;t have an account?{" "}
-              <a
-                href="#register"
-                className="font-medium text-brand hover:underline"
-              >
-                Register
-              </a>
-            </p>
-          </form>
-        </section>
-
-        {/* Right Photo & Glassmorphism Feature Panel */}
-        <LoginVisualPanel />
-      </div>
-    </main>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
   );
 }

@@ -3,27 +3,56 @@ import { useEffect, useState } from "react";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 
-function getCurrentAuthView() {
+function getCurrentAuthRoute() {
   const hash = window.location.hash.toLowerCase();
   const path = window.location.pathname.toLowerCase();
-  if (hash === "#register" || path === "/register") {
-    return "register";
+  const params = new URLSearchParams(window.location.search);
+
+  if (
+    hash === "#register-pharmacy" ||
+    (path === "/register" && params.get("role") === "pharmacy")
+  ) {
+    return { view: "register", role: "pharmacy_user" };
   }
-  return "login";
+
+  if (hash === "#register" || path === "/register") {
+    return { view: "register", role: "customer" };
+  }
+
+  return { view: "login", role: "customer" };
 }
 
 export default function App() {
-  const [view, setView] = useState(getCurrentAuthView);
+  const [route, setRoute] = useState(() => ({
+    ...getCurrentAuthRoute(),
+    animateImageFromLeft: false,
+  }));
 
   useEffect(() => {
-    const syncView = () => setView(getCurrentAuthView());
-    window.addEventListener("hashchange", syncView);
-    window.addEventListener("popstate", syncView);
+    const syncRoute = () => {
+      const next = getCurrentAuthRoute();
+      setRoute((prev) => ({
+        ...next,
+        animateImageFromLeft: prev.view === "login" && next.view === "register",
+      }));
+    };
+    window.addEventListener("hashchange", syncRoute);
+    window.addEventListener("popstate", syncRoute);
     return () => {
-      window.removeEventListener("hashchange", syncView);
-      window.removeEventListener("popstate", syncView);
+      window.removeEventListener("hashchange", syncRoute);
+      window.removeEventListener("popstate", syncRoute);
     };
   }, []);
 
-  return view === "register" ? <Register /> : <Login />;
+  if (route.view === "register") {
+    return (
+      <Register
+        key={route.role}
+        initialRole={route.role}
+        animateImageFromLeft={route.animateImageFromLeft}
+      />
+    );
+  }
+
+  return <Login />;
 }

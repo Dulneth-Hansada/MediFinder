@@ -1,32 +1,35 @@
 @import "tailwindcss";
 
-/* MediFinder Login UI design tokens matching finalized reference */
+/* MediFinder authentication design tokens */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* brand & surfaces */
-  --color-page-bg: #f3f6fb;
+  --color-page-bg: #f5f7fb;
   --color-surface: #ffffff;
-  --color-input-bg: #f8fafc;
-  --color-brand: #2253de;
-  --color-brand-hover: #1b46c4;
+  --color-input-bg: #ffffff;
+  --color-subtle-surface: #f8fafd;
+  --color-brand: #1d4ed8;
+  --color-brand-hover: #1e40af;
+  --color-brand-soft: #eef4ff;
   --color-brand-navy: #1e3a8a;
-  --color-brand-deep: #183c99;
-  --color-brand-ring: rgba(34, 83, 222, 0.16);
+  --color-brand-deep: #15358c;
+  --color-brand-ring: rgba(29, 78, 216, 0.15);
 
   /* text */
-  --color-ink: #111827;
-  --color-ink-secondary: #374151;
-  --color-muted: #6b7280;
-  --color-placeholder: #6b7280;
+  --color-ink: #0f172a;
+  --color-ink-secondary: #334155;
+  --color-muted: #64748b;
+  --color-placeholder: #94a3b8;
 
   /* borders */
-  --color-line: #e5e7eb;
-  --color-line-input: #d1d5db;
+  --color-line: #e2e8f0;
+  --color-line-subtle: #edf1f7;
+  --color-line-input: #cbd5e1;
 
   /* validation */
   --color-danger: #dc2626;
-  --color-danger-ring: rgba(220, 38, 38, 0.15);
+  --color-danger-ring: rgba(220, 38, 38, 0.14);
 }
 
 @layer base {
@@ -40,5 +43,40 @@
 
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@keyframes auth-panel-slide-right-desktop {
+  0% {
+    transform: translate3d(-135%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes auth-panel-slide-right-mobile {
+  0% {
+    transform: translate3d(-24%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.auth-panel-slide-right {
+  will-change: transform;
+  animation: auth-panel-slide-right-mobile 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (min-width: 768px) {
+  .auth-panel-slide-right {
+    animation: auth-panel-slide-right-desktop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-panel-slide-right {
+    animation: none;
   }
 }

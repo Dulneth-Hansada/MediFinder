@@ -1,6 +1,8 @@
-export default function Checkbox({ label, ...inputProps }) {
+export default function Checkbox({ label, className = "", ...inputProps }) {
   return (
-    <label className="inline-flex cursor-pointer select-none items-center gap-2 text-[13px] text-ink-secondary">
+    <label
+      className={`inline-flex cursor-pointer select-none items-center gap-2 text-[12.5px] text-ink-secondary ${className}`.trim()}
+    >
       <span className="relative inline-flex size-[15px] shrink-0">
         <input
           type="checkbox"

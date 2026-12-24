@@ -38,4 +38,48 @@ export const validators = {
     }
     return "";
   },
+  pharmacyName(value) {
+    return value.trim() ? "" : "Enter the pharmacy name.";
+  },
+  registrationNumber(value) {
+    return value.trim() ? "" : "Enter the pharmacy registration number.";
+  },
+  pharmacyEmail(value) {
+    if (!value.trim()) return "Enter the pharmacy email address.";
+    if (!EMAIL_PATTERN.test(value.trim())) {
+      return "Enter a valid pharmacy email address.";
+    }
+    return "";
+  },
+  pharmacyPhone(value) {
+    if (!value.trim()) return "Enter the pharmacy contact number.";
+    if (!PHONE_PATTERN.test(value.trim())) {
+      return "Enter a valid contact number.";
+    }
+    return "";
+  },
+  address(value) {
+    return value.trim() ? "" : "Enter the pharmacy address.";
+  },
+  city(value) {
+    return value.trim() ? "" : "Enter the city.";
+  },
+  latitude(value) {
+    const trimmed = String(value).trim();
+    if (!trimmed) return "Enter latitude.";
+    const parsed = Number(trimmed);
+    if (Number.isNaN(parsed) || parsed < -90 || parsed > 90) {
+      return "Latitude must be between -90 and 90.";
+    }
+    return "";
+  },
+  longitude(value) {
+    const trimmed = String(value).trim();
+    if (!trimmed) return "Enter longitude.";
+    const parsed = Number(trimmed);
+    if (Number.isNaN(parsed) || parsed < -180 || parsed > 180) {
+      return "Longitude must be between -180 and 180.";
+    }
+    return "";
+  },
 };

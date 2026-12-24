@@ -1,264 +1,112 @@
 import { useEffect, useState } from "react";
 
-import RegisterVisualPanel from "../components/auth/RegisterVisualPanel.jsx";
-import Button from "../components/Button.jsx";
-import Logo from "../components/Logo.jsx";
-import TextField from "../components/TextField.jsx";
-import useForm from "../utils/useForm.js";
-import { validators } from "../utils/validation.js";
-
-function ArrowRightIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M4.5 10h11" />
-      <path d="m11 5.5 4.5 4.5-4.5 4.5" />
-    </svg>
-  );
-}
-
-function CustomerRoleIcon({ active }) {
-  return (
-    <span
-      className={`inline-flex size-8 items-center justify-center rounded-full transition-colors ${
-        active ? "bg-[#e0f4f8] text-[#0891b2]" : "bg-[#f1f5f9] text-[#64748b]"
-      }`}
-    >
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <circle cx="9.5" cy="7.5" r="3.5" />
-        <path d="M3.5 19.5c0-3.3 2.7-5.5 6-5.5 1.1 0 2.1.25 3 .7" />
-        <circle cx="16.5" cy="15.5" r="3" />
-        <path d="m18.8 17.8 2.2 2.2" />
-      </svg>
-    </span>
-  );
-}
-
-function PharmacyRoleIcon({ active }) {
-  return (
-    <span
-      className={`inline-flex size-8 items-center justify-center rounded-full transition-colors ${
-        active ? "bg-[#e0f4f8] text-[#0891b2]" : "bg-[#f1f5f9] text-[#64748b]"
-      }`}
-    >
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M4 9.5 5.4 5h13.2L20 9.5" />
-        <path d="M4 9.5a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0" />
-        <path d="M5.5 11.8V19h13v-7.2" />
-        <path d="M10 19v-4h4v4" />
-      </svg>
-    </span>
-  );
-}
+import AuthNavbar from "../components/auth/AuthNavbar.jsx";
+import AuthPhotoPanel from "../components/auth/AuthPhotoPanel.jsx";
+import CustomerRegisterForm from "../components/auth/CustomerRegisterForm.jsx";
+import PharmacyRegisterForm from "../components/auth/PharmacyRegisterForm.jsx";
+import { LogoMark } from "../components/Logo.jsx";
 
 const USER_ROLES = [
-  { id: "customer", label: "Customer", Icon: CustomerRoleIcon },
-  { id: "pharmacy", label: "Pharmacy User", Icon: PharmacyRoleIcon },
+  {
+    id: "customer",
+    label: "Customer",
+    description: "Search and scan",
+    hash: "#register",
+  },
+  {
+    id: "pharmacy_user",
+    label: "Pharmacy User",
+    description: "Manage stock",
+    hash: "#register-pharmacy",
+  },
 ];
 
-export default function Register() {
-  const [statusMessage, setStatusMessage] = useState("");
-
-  const { values, setValues, field, handleSubmit, formError, submitting } = useForm({
-    initialValues: {
-      fullName: "",
-      email: "",
-      phone: "",
-      password: "",
-      confirmPassword: "",
-      role: "customer",
-    },
-    rules: {
-      fullName: validators.fullName,
-      email: validators.email,
-      phone: validators.phone,
-      password: validators.newPassword,
-      confirmPassword: validators.confirmPassword,
-    },
-    onSubmit: async (data) => {
-      const roleLabel = data.role === "pharmacy" ? "Pharmacy User" : "Customer";
-      setStatusMessage(
-        `Account details validated locally for ${data.fullName.trim()} (${roleLabel}). Backend registration is not connected yet.`
-      );
-    },
-  });
+export default function Register({ initialRole = "customer", animateImageFromLeft = false }) {
+  const [selectedRole, setSelectedRole] = useState(initialRole);
 
   useEffect(() => {
-    document.title = "Create Your Account | MediFinder";
-  }, []);
+    document.title =
+      selectedRole === "pharmacy_user"
+        ? "Pharmacy Sign Up | MediFinder"
+        : "Sign Up | MediFinder";
+  }, [selectedRole]);
 
-  const fullNameField = field("fullName");
-  const emailField = field("email");
-  const phoneField = field("phone");
-  const passwordField = field("password");
-  const confirmPasswordField = field("confirmPassword");
+  const isPharmacy = selectedRole === "pharmacy_user";
 
-  const handleFieldChange = (originalOnChange) => (event) => {
-    if (statusMessage) setStatusMessage("");
-    originalOnChange(event);
+  const handleSelectRole = (role) => {
+    setSelectedRole(role.id);
+    if (window.location.hash.toLowerCase() !== role.hash) {
+      window.history.replaceState(null, "", role.hash);
+    }
   };
 
   return (
-    <main className="flex min-h-screen w-full items-center justify-center bg-page-bg px-4 py-8 sm:px-6 lg:px-8">
-      <div className="relative flex w-full max-w-[820px] flex-col overflow-hidden rounded-[20px] bg-[#173c99] pb-6 shadow-[0_24px_60px_-15px_rgba(30,58,138,0.16)] md:flex-row md:pb-0">
-        {/* Left White Registration Panel */}
-        <section
-          aria-label="Create your account"
-          className="relative z-10 flex w-full flex-col justify-center rounded-[20px] bg-surface px-7 py-8 sm:px-10 sm:py-9 md:mb-7 md:w-[56%] md:shrink-0"
-        >
-          <Logo href="#login" />
+    <div className="flex min-h-screen flex-col bg-page-bg">
+      <AuthNavbar activePage="register" />
 
-          <div className="mt-6">
-            <h1 className="text-[26px] leading-[1.2] font-bold tracking-[-0.02em] text-ink sm:text-[27px]">
-              Create Your Account
-            </h1>
-            <p className="mt-1.5 text-[13.5px] text-muted">
-              Fill in your details to get started.
-            </p>
-          </div>
-
-          <form onSubmit={handleSubmit} noValidate className="mt-5 flex flex-col gap-3">
-            <TextField
-              label="Full Name"
-              type="text"
-              autoComplete="name"
-              placeholder="Full Name"
-              {...fullNameField}
-              onChange={handleFieldChange(fullNameField.onChange)}
-            />
-
-            <TextField
-              label="Email Address"
-              type="email"
-              autoComplete="email"
-              inputMode="email"
-              placeholder="Email Address"
-              {...emailField}
-              onChange={handleFieldChange(emailField.onChange)}
-            />
-
-            <TextField
-              label="Phone Number"
-              type="tel"
-              autoComplete="tel"
-              inputMode="tel"
-              placeholder="Phone Number"
-              {...phoneField}
-              onChange={handleFieldChange(phoneField.onChange)}
-            />
-
-            <TextField
-              label="Password"
-              type="password"
-              autoComplete="new-password"
-              placeholder="Password"
-              showPasswordToggle={false}
-              {...passwordField}
-              onChange={handleFieldChange(passwordField.onChange)}
-            />
-
-            <TextField
-              label="Confirm Password"
-              type="password"
-              autoComplete="new-password"
-              placeholder="Confirm Password"
-              showPasswordToggle={false}
-              {...confirmPasswordField}
-              onChange={handleFieldChange(confirmPasswordField.onChange)}
-            />
-
-            <div className="mt-1.5">
-              <p id="select-user-role-label" className="text-[13.5px] font-semibold text-ink">
-                Select User Role
-              </p>
-
-              <div
-                role="radiogroup"
-                aria-labelledby="select-user-role-label"
-                className="mt-2.5 grid grid-cols-2 gap-3"
-              >
-                {USER_ROLES.map(({ id, label, Icon }) => {
-                  const selected = values.role === id;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      role="radio"
-                      aria-checked={selected}
-                      onClick={() => {
-                        if (statusMessage) setStatusMessage("");
-                        setValues((prev) => ({ ...prev, role: id }));
-                      }}
-                      className={`flex cursor-pointer flex-col items-start gap-2.5 rounded-xl bg-surface px-3.5 py-3.5 text-left transition-colors ${
-                        selected
-                          ? "border-[1.8px] border-[#22b8cf] shadow-[0_0_0_2px_rgba(34,184,207,0.12)]"
-                          : "border border-line hover:border-line-input"
-                      }`}
-                    >
-                      <Icon active={selected} />
-                      <span className="text-[13.5px] font-medium text-ink">{label}</span>
-                    </button>
-                  );
-                })}
+      <main className="flex flex-1 items-center justify-center px-4 py-4 sm:px-6 lg:px-8">
+        <div className="grid w-full max-w-[920px] grid-cols-1 overflow-hidden rounded-[20px] bg-surface shadow-[0_20px_55px_-18px_rgba(15,23,42,0.12)] md:grid-cols-[1.15fr_0.85fr]">
+          {/* Left White Registration Panel */}
+          <section
+            aria-label={isPharmacy ? "Pharmacy sign up" : "Customer sign up"}
+            className={`relative z-10 flex flex-col justify-center bg-surface px-6 sm:px-8 ${
+              isPharmacy ? "py-5" : "py-6 sm:py-7"
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <LogoMark size={22} />
+              <div>
+                <h1 className="text-[22px] leading-[1.15] font-bold tracking-[-0.02em] text-ink">
+                  Sign Up
+                </h1>
               </div>
             </div>
+            <p className="mt-1 text-[12.5px] text-muted">
+              {isPharmacy
+                ? "Register your pharmacy partner account with MediFinder."
+                : "Create your account to get started with MediFinder."}
+            </p>
 
-            {formError && (
-              <p role="alert" className="text-[12.5px] text-danger">
-                {formError}
-              </p>
-            )}
-
-            {statusMessage && (
-              <p
-                role="status"
-                className="rounded-lg border border-brand/20 bg-brand/5 px-3 py-2 text-[12.5px] text-brand-navy"
-              >
-                {statusMessage}
-              </p>
-            )}
-
-            <div className="mt-2">
-              <Button type="submit" variant="primary" disabled={submitting}>
-                <span>{submitting ? "Creating Account..." : "Create Account"}</span>
-                {!submitting && <ArrowRightIcon />}
-              </Button>
+            {/* Role Selector */}
+            <div
+              role="radiogroup"
+              aria-label="Select user role"
+              className="mt-3 grid grid-cols-2 gap-2.5"
+            >
+              {USER_ROLES.map((role) => {
+                const active = selectedRole === role.id;
+                return (
+                  <button
+                    key={role.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => handleSelectRole(role)}
+                    className={`flex cursor-pointer flex-col items-start rounded-xl px-3.5 py-2 text-left transition-colors ${
+                      active
+                        ? "border-[1.5px] border-brand bg-brand-soft"
+                        : "border border-line bg-surface hover:border-line-input"
+                    }`}
+                  >
+                    <span className="text-[12.5px] font-semibold text-ink">{role.label}</span>
+                    <span className="text-[11px] text-muted">{role.description}</span>
+                  </button>
+                );
+              })}
             </div>
-          </form>
-        </section>
 
-        {/* Right Photo & Glassmorphism Feature Panel */}
-        <RegisterVisualPanel />
-      </div>
-    </main>
+            {isPharmacy ? <PharmacyRegisterForm /> : <CustomerRegisterForm />}
+          </section>
+
+          {/* Right Photo & Brand Panel */}
+          <AuthPhotoPanel
+            animateFromLeft={animateImageFromLeft}
+            taglineLines={[
+              "Compare recorded medicine prices, locate nearby pharmacies, and scan prescriptions safely.",
+            ]}
+          />
+        </div>
+      </main>
+    </div>
   );
 }

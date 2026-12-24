@@ -3,22 +3,36 @@ import { useId, useState } from "react";
 export default function TextField({
   label,
   error,
+  hint,
   type = "text",
+  size = "md",
+  showLabel = true,
   showPasswordToggle = true,
   className = "",
   ...inputProps
 }) {
   const id = useId();
   const errorId = `${id}-error`;
+  const hintId = `${id}-hint`;
   const [showPassword, setShowPassword] = useState(false);
 
+  const isCompact = size === "sm";
   const isPassword = type === "password";
   const hasToggle = isPassword && showPasswordToggle;
   const resolvedType = hasToggle && showPassword ? "text" : type;
 
+  const describedBy = [error ? errorId : null, hint ? hintId : null].filter(Boolean).join(" ") || undefined;
+
   return (
-    <div className={`flex min-w-0 flex-col gap-1 ${className}`.trim()}>
-      <label htmlFor={id} className="sr-only">
+    <div className={`flex min-w-0 flex-col ${isCompact ? "gap-1" : "gap-1.5"} ${className}`.trim()}>
+      <label
+        htmlFor={id}
+        className={
+          showLabel
+            ? `${isCompact ? "text-[11.5px]" : "text-[12.5px]"} font-medium text-ink-secondary`
+            : "sr-only"
+        }
+      >
         {label}
       </label>
 
@@ -27,9 +41,11 @@ export default function TextField({
           id={id}
           type={resolvedType}
           aria-invalid={error ? "true" : undefined}
-          aria-describedby={error ? errorId : undefined}
-          className={`h-11 w-full rounded-lg border bg-input-bg px-3.5 text-[14px] text-ink transition-[border-color,box-shadow] placeholder:text-placeholder focus:bg-surface focus:outline-none ${
-            hasToggle ? "pr-11" : ""
+          aria-describedby={describedBy}
+          className={`${
+            isCompact ? "h-9 px-3 text-[13px]" : "h-10 px-3.5 text-[13.5px]"
+          } w-full rounded-lg border bg-input-bg text-ink transition-[border-color,box-shadow] placeholder:text-placeholder focus:outline-none ${
+            hasToggle ? "pr-9" : ""
           } ${
             error
               ? "border-danger focus:shadow-[0_0_0_3px_var(--color-danger-ring)]"
@@ -44,16 +60,16 @@ export default function TextField({
             onClick={() => setShowPassword((prev) => !prev)}
             aria-label={showPassword ? "Hide password" : "Show password"}
             aria-pressed={showPassword}
-            className="absolute top-1/2 right-2 inline-flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-[#1f2937] transition-colors hover:bg-line/70"
+            className="absolute top-1/2 right-1.5 inline-flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-page-bg hover:text-ink"
           >
             {showPassword ? (
               <svg
-                width="18"
-                height="18"
+                width="16"
+                height="16"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.9"
+                strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
@@ -65,12 +81,12 @@ export default function TextField({
               </svg>
             ) : (
               <svg
-                width="18"
-                height="18"
+                width="16"
+                height="16"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.9"
+                strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
@@ -83,8 +99,14 @@ export default function TextField({
         )}
       </div>
 
+      {hint && !error && (
+        <p id={hintId} className="text-[11.5px] text-muted">
+          {hint}
+        </p>
+      )}
+
       {error && (
-        <p id={errorId} className="text-[12px] text-danger">
+        <p id={errorId} className={`${isCompact ? "text-[11px]" : "text-[12px]"} leading-tight text-danger`}>
           {error}
         </p>
       )}
