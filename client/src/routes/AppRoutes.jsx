@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import SiteHeader from '../components/mf/SiteHeader.jsx';
 import SiteFooter from '../components/mf/SiteFooter.jsx';
 import { routes } from './routes.jsx';
+import AskMedi from '../components/mf/AskMedi.jsx';
 
 export default function AppRoutes() {
   const [hash, setHash] = useState(window.location.hash);
@@ -22,6 +23,7 @@ export default function AppRoutes() {
       <SiteHeader active={route.path} />
       <main>{route.element}</main>
       <SiteFooter />
+      <AskMedi />
     </div>
   );
 }
