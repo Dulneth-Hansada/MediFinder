@@ -18,6 +18,8 @@ export default function AppRoutes() {
 
   const route = routes.find((r) => r.path === hash) || routes[0];
 
+    if (route.layout === false) return route.element;
+
   return (
     <div className="mf">
       <SiteHeader active={route.path} />
