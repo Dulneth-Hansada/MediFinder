@@ -1,0 +1,41 @@
+paracetamol
+amoxicillin
+amoxicillin clavulanate
+azithromycin
+ciprofloxacin
+metformin
+atorvastatin
+simvastatin
+amlodipine
+losartan
+atenolol
+enalapril
+omeprazole
+pantoprazole
+ranitidine
+domperidone
+ondansetron
+cetirizine
+loratadine
+chlorpheniramine
+montelukast
+salbutamol
+prednisolone
+ibuprofen
+diclofenac
+tramadol
+metronidazole
+doxycycline
+cefuroxime
+cefixime
+clarithromycin
+gliclazide
+glibenclamide
+aspirin
+clopidogrel
+amitriptyline
+levothyroxine
+folic acid
+ferrous sulphate
+vitamin c
+calcium
