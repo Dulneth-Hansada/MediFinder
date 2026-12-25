@@ -3,7 +3,8 @@ const bcrypt = require("bcryptjs");
 
 const userSchema = new mongoose.Schema(
   {
-    role: { type: String, enum: ["customer", "pharmacy"], default: "customer" },
+    // administrator accounts are made with `npm run create-admin`, never through signup
+    role: { type: String, enum: ["customer", "pharmacy_user", "administrator"], default: "customer" },
     fullName: { type: String, required: true, trim: true },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     phone: { type: String, required: true, trim: true },

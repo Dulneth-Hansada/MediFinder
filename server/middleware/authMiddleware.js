@@ -16,10 +16,10 @@ async function requireAuth(req, res, next) {
   }
 }
 
-// Use after requireAuth, e.g. requireRole("pharmacy")
-function requireRole(role) {
+// Use after requireAuth, e.g. requireRole("pharmacy_user") or requireRole("pharmacy_user", "administrator")
+function requireRole(...roles) {
   return (req, res, next) => {
-    if (req.user.role !== role) return res.status(403).json({ message: "You don't have access to this." });
+    if (!roles.includes(req.user.role)) return res.status(403).json({ message: "You don't have access to this." });
     next();
   };
 }
