@@ -1,2 +1,14 @@
+# Python
 venv/
+__pycache__/
+*.pyc
+
+# Secrets (API keys)
 .env
+
+# Patient data (prescriptions, crops, labels, results)
+data/
+
+# Trained model files (godak loku)
+trocr-output/
+trocr-medifinder/
